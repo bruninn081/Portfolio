@@ -129,6 +129,16 @@ a.mile:hover .go,a.mile:focus-visible .go{opacity:1}
 .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--glass),rgba(10,14,28,.6));padding:clamp(20px,3vw,32px)}
 .about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
 .about p{margin:14px 0 0;color:#c9d3f3;max-width:62ch}
+.quem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:20px}
+.quem-txt p{margin:14px 0 0;color:#c9d3f3;max-width:56ch}
+.quem-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:22px}
+.quem-fotos figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0e1c}
+.quem-fotos figure:nth-child(even){transform:translateY(22px)}
+.quem-fotos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.quem-fotos figure:hover img{transform:scale(1.04)}
+.quem-fotos figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(5,7,15,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;font-weight:600;color:#fff}
+@media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.quem-fotos img{transition:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:#c9d3f3}
 .chip.k{border-color:rgba(47,107,255,.5);background:rgba(47,107,255,.16);color:#fff}
@@ -204,6 +214,10 @@ footer p{color:var(--soft);max-width:36em;margin:16px auto 0}
 <section class="band" id="sobre">
   <div class="wrap">
     <p class="kick">Sobre</p>
+    <div class="quem card">
+      <div class="quem-txt"><h2>Quem <em class="s">sou eu</em></h2><div id="quem-txt"></div></div>
+      <div class="quem-fotos" id="quem-fotos"></div>
+    </div>
     <div class="about">
       <div class="card"><h2>Da rotina hospitalar <em class="s">ao código</em></h2><div id="sobre-txt"></div></div>
       <div class="card"><h3>Competências</h3><p class="sub">Tecnologias</p><div class="chips" id="tec"></div><p class="sub">Conhecimentos</p><div class="chips" id="comp"></div></div>
@@ -262,6 +276,20 @@ const P={
     {tipo:"instagram",nome:"Instagram",detalhe:"@bruninn081",link:"https://www.instagram.com/bruninn081/"},
     {tipo:"gmail",nome:"Gmail",detalhe:"bruno300504@gmail.com",link:"https://mail.google.com/mail/?view=cm&fs=1&to=bruno300504@gmail.com"}
   ],
+  /* bloco "Quem sou eu" do Sobre: texto e fotos (em fotos/); pos ajusta o enquadramento */
+  quemSou:{
+    texto:[
+      "Sou Bruno Oliveira, de Recife, Pernambuco. Estudo Sistemas para Internet na UNICAP, com bolsa do Embarque Digital, e Análise e Desenvolvimento de Sistemas na UNINASSAU.",
+      "Comecei a trabalhar cedo, como jovem aprendiz, e há quatro anos atuo em hospitais da Rede D'Or, lidando todos os dias com sistemas, processos e pessoas. Hoje levo essa bagagem para a tecnologia.",
+      "Faço a Residência Tecnológica no Porto Digital, participo de eventos da comunidade tech de Recife, como o REC'n'Play e o Bits and Charts, e sigo aprendendo na prática, um projeto de cada vez."
+    ],
+    fotos:[
+      {src:"fotos/eu-portodigital.jpg",legenda:"Porto Digital",alt:"Bruno em frente ao letreiro do Porto Digital",pos:"45% 60%"},
+      {src:"fotos/eu-embarque.jpg",legenda:"Embarque Digital",alt:"Bruno em frente ao painel do Embarque Digital",pos:"50% 45%"},
+      {src:"fotos/eu-estudando.jpg",legenda:"Estudando",alt:"Bruno programando no notebook em um laboratório",pos:"50% 55%"},
+      {src:"fotos/eu-recnplay.jpg",legenda:"REC'n'Play",alt:"Bruno com uma máscara no estande do REC'n'Play",pos:"50% 50%"}
+    ]
+  },
   sobre:[
     "Sou estudante de Análise e Desenvolvimento de Sistemas e Sistemas para Internet, com foco no desenvolvimento de habilidades em programação e desenvolvimento web.",
     "Possuo conhecimentos em HTML, CSS, Java, JavaScript, Git e GitHub, e venho desenvolvendo minha base técnica por meio de projetos, estudos e práticas de programação.",
@@ -365,6 +393,8 @@ $("lnk-cv").href=P.curriculo;
 $("lnk-ativ").href=P.linkedin+"recent-activity/all/";
 $("atual").textContent="Dados do perfil do LinkedIn, atualizados em "+P.atualizado+".";
 $("sobre-txt").innerHTML=P.sobre.map(t=>"<p>"+esc(t)+"</p>").join("");
+$("quem-txt").innerHTML=P.quemSou.texto.map(t=>"<p>"+esc(t)+"</p>").join("");
+$("quem-fotos").innerHTML=P.quemSou.fotos.map(f=>'<figure><img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy" style="object-position:'+esc(f.pos||"50% 50%")+'"><figcaption>'+esc(f.legenda)+"</figcaption></figure>").join("");
 $("tec").innerHTML=P.tecnologias.map(t=>'<span class="chip k">'+esc(t)+"</span>").join("");
 $("comp").innerHTML=P.competencias.map(t=>'<span class="chip">'+esc(t)+"</span>").join("");
 
