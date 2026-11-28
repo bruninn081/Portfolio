@@ -132,12 +132,20 @@ a.mile:hover .go,a.mile:focus-visible .go{opacity:1}
 .quem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:20px}
 .quem-txt p{margin:14px 0 0;color:#c9d3f3;max-width:56ch}
 .quem-txt p em.s{font-size:1.35em;line-height:1;color:#fff}
-.quem-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:22px}
-.quem-fotos figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0e1c}
-.quem-fotos figure:nth-child(even){transform:translateY(22px)}
-.quem-fotos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.quem-fotos figure:hover img{transform:scale(1.04)}
-.quem-fotos figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(5,7,15,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;font-weight:600;color:#fff}
+.quem-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:6px 4px 10px}
+/* fotos vivas: o contorno muda de forma devagar e cada foto flutua no seu ritmo */
+.quem-fotos figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(148,170,255,.28);background:#0a0e1c;border-radius:42% 58% 55% 45%/40% 45% 55% 60%;box-shadow:0 14px 40px rgba(47,107,255,.22),0 0 0 1px rgba(56,200,255,.06);transform:translateZ(0)}
+.quem-fotos figure:nth-child(even){margin-top:28px}
+.quem-fotos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.quem-fotos figure:hover img{transform:scale(1.06)}
+@media(prefers-reduced-motion:no-preference){
+.quem-fotos figure{animation:forma 14s ease-in-out infinite,flutua 7s ease-in-out infinite}
+.quem-fotos figure:nth-child(2){animation-duration:17s,8s;animation-delay:-4s,-2s}
+.quem-fotos figure:nth-child(3){animation-duration:15s,6.5s;animation-delay:-9s,-4s}
+.quem-fotos figure:nth-child(4){animation-duration:19s,7.5s;animation-delay:-6s,-1s}
+@keyframes forma{0%,100%{border-radius:42% 58% 55% 45%/40% 45% 55% 60%}25%{border-radius:58% 42% 38% 62%/52% 38% 62% 48%}50%{border-radius:38% 62% 60% 40%/60% 55% 45% 40%}75%{border-radius:55% 45% 42% 58%/38% 60% 40% 62%}}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+}
 @media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.quem-fotos img{transition:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -285,10 +293,10 @@ const P={
       "Faço a Residência Tecnológica no Porto Digital, participo de eventos da comunidade tech de Recife, como o REC'n'Play e o Bits and Charts, e sigo aprendendo na prática, um projeto de cada vez."
     ],
     fotos:[
-      {src:"fotos/eu-portodigital.jpg",legenda:"Porto Digital",alt:"Bruno em frente ao letreiro do Porto Digital",pos:"45% 60%"},
-      {src:"fotos/eu-embarque.jpg",legenda:"Embarque Digital",alt:"Bruno em frente ao painel do Embarque Digital",pos:"50% 45%"},
-      {src:"fotos/eu-estudando.jpg",legenda:"Estudando",alt:"Bruno programando no notebook em um laboratório",pos:"50% 55%"},
-      {src:"fotos/eu-recnplay.jpg",legenda:"REC'n'Play",alt:"Bruno com uma máscara no estande do REC'n'Play",pos:"50% 50%"}
+      {src:"fotos/eu-portodigital.jpg",alt:"Bruno em frente ao letreiro do Porto Digital",pos:"45% 60%"},
+      {src:"fotos/eu-embarque.jpg",alt:"Bruno em frente ao painel do Embarque Digital",pos:"50% 45%"},
+      {src:"fotos/eu-estudando.jpg",alt:"Bruno programando no notebook em um laboratório",pos:"50% 55%"},
+      {src:"fotos/eu-recnplay.jpg",alt:"Bruno com uma máscara no estande do REC'n'Play",pos:"50% 50%"}
     ]
   },
   sobre:[
@@ -396,7 +404,7 @@ $("atual").textContent="Dados do perfil do LinkedIn, atualizados em "+P.atualiza
 $("sobre-txt").innerHTML=P.sobre.map(t=>"<p>"+esc(t)+"</p>").join("");
 /* no texto, *palavra* vira destaque na fonte cursiva */
 $("quem-txt").innerHTML=P.quemSou.texto.map(t=>"<p>"+esc(t).replace(/\*(.+?)\*/g,'<em class="s">$1</em>')+"</p>").join("");
-$("quem-fotos").innerHTML=P.quemSou.fotos.map(f=>'<figure><img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy" style="object-position:'+esc(f.pos||"50% 50%")+'"><figcaption>'+esc(f.legenda)+"</figcaption></figure>").join("");
+$("quem-fotos").innerHTML=P.quemSou.fotos.map(f=>'<figure><img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy" style="object-position:'+esc(f.pos||"50% 50%")+'"></figure>').join("");
 $("tec").innerHTML=P.tecnologias.map(t=>'<span class="chip k">'+esc(t)+"</span>").join("");
 $("comp").innerHTML=P.competencias.map(t=>'<span class="chip">'+esc(t)+"</span>").join("");
 
