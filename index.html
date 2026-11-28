@@ -131,6 +131,7 @@ a.mile:hover .go,a.mile:focus-visible .go{opacity:1}
 .about p{margin:14px 0 0;color:#c9d3f3;max-width:62ch}
 .quem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:20px}
 .quem-txt p{margin:14px 0 0;color:#c9d3f3;max-width:56ch}
+.quem-txt p em.s{font-size:1.35em;line-height:1;color:#fff}
 .quem-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:22px}
 .quem-fotos figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0e1c}
 .quem-fotos figure:nth-child(even){transform:translateY(22px)}
@@ -279,7 +280,7 @@ const P={
   /* bloco "Quem sou eu" do Sobre: texto e fotos (em fotos/); pos ajusta o enquadramento */
   quemSou:{
     texto:[
-      "Sou Bruno Oliveira, de Recife, Pernambuco. Estudo Sistemas para Internet na UNICAP, com bolsa do Embarque Digital, e Análise e Desenvolvimento de Sistemas na UNINASSAU.",
+      "Sou *Bruno*, de Recife, Pernambuco. Estudo Sistemas para Internet na UNICAP, com bolsa do Embarque Digital, e Análise e Desenvolvimento de Sistemas na UNINASSAU.",
       "Comecei a trabalhar cedo, como jovem aprendiz, e há quatro anos atuo em hospitais da Rede D'Or, lidando todos os dias com sistemas, processos e pessoas. Hoje levo essa bagagem para a tecnologia.",
       "Faço a Residência Tecnológica no Porto Digital, participo de eventos da comunidade tech de Recife, como o REC'n'Play e o Bits and Charts, e sigo aprendendo na prática, um projeto de cada vez."
     ],
@@ -393,7 +394,8 @@ $("lnk-cv").href=P.curriculo;
 $("lnk-ativ").href=P.linkedin+"recent-activity/all/";
 $("atual").textContent="Dados do perfil do LinkedIn, atualizados em "+P.atualizado+".";
 $("sobre-txt").innerHTML=P.sobre.map(t=>"<p>"+esc(t)+"</p>").join("");
-$("quem-txt").innerHTML=P.quemSou.texto.map(t=>"<p>"+esc(t)+"</p>").join("");
+/* no texto, *palavra* vira destaque na fonte cursiva */
+$("quem-txt").innerHTML=P.quemSou.texto.map(t=>"<p>"+esc(t).replace(/\*(.+?)\*/g,'<em class="s">$1</em>')+"</p>").join("");
 $("quem-fotos").innerHTML=P.quemSou.fotos.map(f=>'<figure><img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy" style="object-position:'+esc(f.pos||"50% 50%")+'"><figcaption>'+esc(f.legenda)+"</figcaption></figure>").join("");
 $("tec").innerHTML=P.tecnologias.map(t=>'<span class="chip k">'+esc(t)+"</span>").join("");
 $("comp").innerHTML=P.competencias.map(t=>'<span class="chip">'+esc(t)+"</span>").join("");
