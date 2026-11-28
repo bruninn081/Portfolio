@@ -37,6 +37,24 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .pill.blue{background:var(--blue);color:#fff;box-shadow:0 8px 28px rgba(47,107,255,.4)}
 .pill.white{background:#fff;color:#05070f}
 .pill.ghost{background:transparent;color:var(--ink)}
+.ctt{position:relative}
+#ctt-btn svg{width:16px;height:16px;transition:transform .2s}
+.ctt-menu{position:absolute;right:0;top:100%;padding-top:10px;z-index:6;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.ctt:has(:focus-visible) .ctt-menu,.ctt.open .ctt-menu{opacity:1;visibility:visible;transform:none}
+@media(hover:hover){.ctt:hover .ctt-menu{opacity:1;visibility:visible;transform:none}.ctt:hover:not(.shut) #ctt-btn svg{transform:rotate(180deg)}}
+.ctt.shut .ctt-menu{opacity:0;visibility:hidden;transform:translateY(-6px)}
+.ctt:has(:focus-visible):not(.shut) #ctt-btn svg,.ctt.open #ctt-btn svg{transform:rotate(180deg)}
+.ctt-box{width:max-content;min-width:250px;padding:8px;border:1px solid rgba(148,170,255,.22);border-radius:14px;background:rgba(10,14,30,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(47,107,255,.18)}
+.ctt-i{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px 8px 8px;border-radius:10px;color:var(--ink);text-decoration:none}
+.ctt-i:hover,.ctt-i:focus-visible{background:rgba(47,107,255,.16)}
+.ctt-i .ic{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;color:#fff}
+.ctt-i .ic svg{width:19px;height:19px}
+.ctt-i b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+.ctt-i small{display:block;font-size:13px;color:var(--soft)}
+.ic.linkedin{background:#0a66c2}
+.ic.instagram{background:radial-gradient(circle at 30% 110%,#fdd76f,#f56040 30%,#e1306c 55%,#833ab4 90%)}
+.ic.gmail{background:#ea4335}
+@media(prefers-reduced-motion:reduce){.ctt-menu,#ctt-btn svg{transition:none}}
 .pill:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .hero{position:relative;overflow:hidden;text-align:center;padding-bottom:0}
 .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 100%,rgba(47,107,255,.45),transparent 70%),radial-gradient(35% 30% at 18% 85%,rgba(56,200,255,.28),transparent 70%),radial-gradient(30% 30% at 85% 75%,rgba(122,92,255,.25),transparent 70%)}
@@ -153,7 +171,7 @@ footer p{color:var(--soft);max-width:36em;margin:16px auto 0}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#topo"><i>BO</i>Bruno Oliveira</a><a class="l" href="#sobre">Sobre</a><a class="l" href="#experiencia">Experiência</a><a class="l" href="#publicacoes">Publicações</a><span class="on">Aberto a oportunidades</span><a class="pill blue" id="lnk-in" href="#">Contato</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#topo"><i>BO</i>Bruno Oliveira</a><a class="l" href="#sobre">Sobre</a><a class="l" href="#experiencia">Experiência</a><a class="l" href="#publicacoes">Publicações</a><span class="on">Aberto a oportunidades</span><div class="ctt" id="ctt"><button type="button" class="pill blue" id="ctt-btn" aria-expanded="false" aria-controls="ctt-menu">Contato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ctt-menu" id="ctt-menu"><div class="ctt-box" id="ctt-lista"></div></div></div></div></nav>
 
 <header class="hero band" id="topo">
   <div class="glow"></div>
@@ -234,6 +252,12 @@ const P={
   seguidores:791,
   linkedin:"https://www.linkedin.com/in/bruno-oliveira-056923248/",
   github:"https://github.com/bruninn081",
+  /* menu Contato do topo; tipo escolhe o ícone: linkedin, instagram ou gmail */
+  contatos:[
+    {tipo:"linkedin",nome:"LinkedIn",detalhe:"Bruno Oliveira",link:"https://www.linkedin.com/in/bruno-oliveira-056923248/"},
+    {tipo:"instagram",nome:"Instagram",detalhe:"@bruninn081",link:"https://www.instagram.com/bruninn081/"},
+    {tipo:"gmail",nome:"Gmail",detalhe:"bruno300504@gmail.com",link:"https://mail.google.com/mail/?view=cm&fs=1&to=bruno300504@gmail.com"}
+  ],
   sobre:[
     "Sou estudante de Análise e Desenvolvimento de Sistemas e Sistemas para Internet, com foco no desenvolvimento de habilidades em programação e desenvolvimento web.",
     "Possuo conhecimentos em HTML, CSS, Java, JavaScript, Git e GitHub, e venho desenvolvendo minha base técnica por meio de projetos, estudos e práticas de programação.",
@@ -313,7 +337,25 @@ const fmt=s=>{const[a,m]=s.split("-").map(Number);return MES[m-1]+" "+a};
 const dur=(i,f)=>{const n=ym(f||HOJE)-ym(i)+1,a=Math.floor(n/12),m=n%12;return[a?a+(a>1?" anos":" ano"):"",m?m+(m>1?" meses":" mês"):""].filter(Boolean).join(" e ")};
 
 $("titulo").textContent=P.titulo;$("local").textContent=P.local;$("agora").textContent=P.agora;
-for(const id of["lnk-in","lnk-in2"])$(id).href=P.linkedin;
+$("lnk-in2").href=P.linkedin;
+
+/* menu Contato */
+const ICO={
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>',
+  gmail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>'
+};
+$("ctt-lista").innerHTML=P.contatos.map(c=>'<a class="ctt-i" href="'+esc(c.link)+'" target="_blank" rel="noopener"><span class="ic '+esc(c.tipo)+'">'+(ICO[c.tipo]||"")+"</span><span><b>"+esc(c.nome)+"</b><small>"+esc(c.detalhe)+"</small></span></a>").join("");
+const ctt=$("ctt"),cttBtn=$("ctt-btn");
+/* abre ao passar o mouse ou pelo teclado; clique alterna; Esc ou clique fora fecha */
+const visivel=()=>getComputedStyle($("ctt-menu")).visibility==="visible";
+const abre=o=>{ctt.classList.toggle("open",o);ctt.classList.toggle("shut",!o);cttBtn.setAttribute("aria-expanded",o)};
+cttBtn.addEventListener("click",()=>abre(!visivel()));
+ctt.addEventListener("mouseenter",()=>{if(!ctt.classList.contains("shut"))cttBtn.setAttribute("aria-expanded",true)});
+ctt.addEventListener("mouseleave",()=>{ctt.classList.remove("shut");if(!ctt.classList.contains("open"))cttBtn.setAttribute("aria-expanded",false)});
+ctt.addEventListener("focusout",e=>{if(!ctt.contains(e.relatedTarget)){ctt.classList.remove("shut","open");cttBtn.setAttribute("aria-expanded",false)}});
+document.addEventListener("click",e=>{if(!ctt.contains(e.target)){ctt.classList.remove("open");cttBtn.setAttribute("aria-expanded",false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ctt.contains(document.activeElement)){abre(false);cttBtn.focus()}});
 for(const id of["lnk-gh","lnk-gh2"])$(id).href=P.github;
 $("lnk-ativ").href=P.linkedin+"recent-activity/all/";
 $("atual").textContent="Dados do perfil do LinkedIn, atualizados em "+P.atualizado+".";
