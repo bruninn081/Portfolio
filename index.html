@@ -37,6 +37,9 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .pill.blue{background:var(--blue);color:#fff;box-shadow:0 8px 28px rgba(47,107,255,.4)}
 .pill.white{background:#fff;color:#05070f}
 .pill.ghost{background:transparent;color:var(--ink)}
+.pill.cv{border:1px solid rgba(148,170,255,.35)}
+.pill.cv:hover{border-color:var(--cyan)}
+.pill svg{width:18px;height:18px;flex:none}
 .ctt{position:relative}
 #ctt-btn svg{width:16px;height:16px;transition:transform .2s}
 .ctt-menu{position:absolute;right:0;top:100%;padding-top:10px;z-index:6;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
@@ -235,7 +238,7 @@ footer p{color:var(--soft);max-width:36em;margin:16px auto 0}
   <div class="wrap">
     <h2>Vamos construir <em class="s">algo juntos?</em></h2>
     <p>Estou em busca de oportunidades para crescer em desenvolvimento web. A forma mais rápida de falar comigo é pelo LinkedIn.</p>
-    <div class="cta"><a class="pill blue" id="lnk-in2" href="#">Mensagem no LinkedIn</a><a class="pill ghost" id="lnk-gh2" href="#">GitHub →</a></div>
+    <div class="cta"><a class="pill blue" id="lnk-in2" href="#">Mensagem no LinkedIn</a><a class="pill ghost" id="lnk-gh2" href="#">GitHub →</a><a class="pill ghost cv" id="lnk-cv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Meu currículo</a></div>
     <p class="small" id="atual"></p>
   </div>
 </footer>
@@ -252,6 +255,9 @@ const P={
   seguidores:791,
   linkedin:"https://www.linkedin.com/in/bruno-oliveira-056923248/",
   github:"https://github.com/bruninn081",
+  /* currículo: PDF salvo no repositório (exportado do Google Docs abaixo) */
+  curriculo:"curriculo.pdf",
+  curriculoDocs:"https://docs.google.com/document/d/1k9lJcc_1RpEyLZa-0eaGeDjoBwxhld0N7j3X7J63218/edit?usp=sharing",
   /* menu Contato do topo; tipo escolhe o ícone: linkedin, instagram ou gmail */
   contatos:[
     {tipo:"linkedin",nome:"LinkedIn",detalhe:"Bruno Oliveira",link:"https://www.linkedin.com/in/bruno-oliveira-056923248/"},
@@ -357,6 +363,7 @@ ctt.addEventListener("focusout",e=>{if(!ctt.contains(e.relatedTarget)){ctt.class
 document.addEventListener("click",e=>{if(!ctt.contains(e.target)){ctt.classList.remove("open");cttBtn.setAttribute("aria-expanded",false)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ctt.contains(document.activeElement)){abre(false);cttBtn.focus()}});
 for(const id of["lnk-gh","lnk-gh2"])$(id).href=P.github;
+$("lnk-cv").href=P.curriculo;
 $("lnk-ativ").href=P.linkedin+"recent-activity/all/";
 $("atual").textContent="Dados do perfil do LinkedIn, atualizados em "+P.atualizado+".";
 $("sobre-txt").innerHTML=P.sobre.map(t=>"<p>"+esc(t)+"</p>").join("");
